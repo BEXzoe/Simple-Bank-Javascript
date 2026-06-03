@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimpleBank</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Belony.FBank.SA</h1>
+        <p class="account-id">Account #<span id="accountId">00042</span></p>
+      </header>
+
+      <section class="balance-card">
+        <p class="balance-label">Available Balance</p>
+        <h2 class="balance-amount" id="balance">$0.00</h2>
+      </section>
+
+      <section class="actions">
+        <div class="input-group">
+          <label for="amount">Amount ($)</label>
+          <input
+            type="number"
+            id="amount"
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+          />
+        </div>
+        <div class="input-group">
+          <label for="description">Description (optional)</label>
+          <input
+            type="text"
+            id="description"
+            placeholder="e.g. Salary, Rent..."
+          />
+        </div>
+        <div class="buttons">
+          <button class="btn btn-deposit" onclick="deposit()">Deposit</button>
+          <button class="btn btn-withdraw" onclick="withdraw()">
+            Withdraw
+          </button>
+        </div>
+        <p class="error-msg" id="errorMsg"></p>
+      </section>
+
+      <section class="history">
+        <h3>Transaction History</h3>
+        <ul id="transactionList">
+          <li class="empty-state">No transactions yet.</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
